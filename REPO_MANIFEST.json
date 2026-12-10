@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "quant-max",
+  "wave": "W3",
+  "role": "QuantMax — Godot + Nakama/Colyseus Sandboxed UGC Gaming Platform, Multiplayer Matchmaking, QuantChat Deep-Link Launch, Anti-Tamper Leaderboards & Creator Marketplace (ADR-011, ADR-023, ADR-031)",
+  "standalone": true,
+  "defaultBranch": "main",
+  "license": "MIT",
+  "adr": [
+    "ADR-009",
+    "ADR-011",
+    "ADR-023",
+    "ADR-024",
+    "ADR-025",
+    "ADR-030",
+    "ADR-031"
+  ],
+  "domains": [
+    "max.quantrinity.in"
+  ],
+  "ports": {
+    "game-hub": 4330
+  },
+  "databases": [
+    "quant_max"
+  ],
+  "natsPrefix": "quant.max",
+  "mcpEndpoint": "/mcp",
+  "boundaries": {
+    "identity": "quant-mail/QuantID OIDC PKCE (scope: max.publish)",
+    "payments": "quant-pay QuantPay Core signed webhooks & idempotent receipts",
+    "chatDeepLink": "quant-chat quantchat://max/join/<match_id> signed nonce launch",
+    "consumerUiInsideQuantPlatform": false,
+    "archivedMinecraftStubImported": false
+  },
+  "upstreams": [
+    {
+      "repo": "godotengine/godot",
+      "license": "MIT",
+      "pattern": "pinned-lib"
+    },
+    {
+      "repo": "heroiclabs/nakama",
+      "license": "Apache-2.0",
+      "pattern": "sidecar"
+    },
+    {
+      "repo": "colyseus/colyseus",
+      "license": "MIT",
+      "pattern": "sidecar"
+    }
+  ]
+}

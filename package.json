@@ -1,0 +1,16 @@
+{
+  "name": "quant-max",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QuantMax — Godot + Nakama/Colyseus Sandboxed UGC Gaming Platform, Multiplayer Matchmaking & Creator Marketplace (ADR-011, ADR-031)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node services/game-hub/src/index.mjs",
+    "test": "node --test services/game-hub/tests/game-hub.test.mjs",
+    "test:game-hub": "node --test services/game-hub/tests/game-hub.test.mjs"
+  }
+}

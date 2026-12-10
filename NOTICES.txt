@@ -1,0 +1,61 @@
+QuantMax (quantrinitylab/quant-max) — Third-Party Notices
+=========================================================
+
+Copyright 2026 Quantrinity Labs
+
+This product is licensed under the MIT License (see LICENSE).
+It is built as a standalone repository, strictly outside quant-platform
+(ADR-031), and owns its UGC game-hub runtime, sidecar manifests, and
+isolated database schema. It replaces the archived read-only `Minecraft-`
+stub with a 100% clean-room permissive stack and imports zero code,
+assets, shaders, or textures from that archive.
+
+Permissive Engine & Multiplayer Upstreams
+-----------------------------------------
+1. Godot Engine (godotengine/godot)
+   - License: MIT
+   - Role: Pinned-lib UGC authoring & sandboxed runtime export templates
+     (strictly MIT build; zero GPL modules linked)
+   - Repository: https://github.com/godotengine/godot
+
+2. Nakama (heroiclabs/nakama)
+   - License: Apache-2.0
+   - Role: Primary sidecar authoritative multiplayer, matchmaking, and
+     realtime room server (pinned in infra/game-compose.yml)
+   - Repository: https://github.com/heroiclabs/nakama
+
+3. Colyseus (colyseus/colyseus)
+   - License: MIT
+   - Role: Stage-1 benchmark alternative multiplayer room sidecar
+   - Repository: https://github.com/colyseus/colyseus
+
+4. PostgreSQL (postgres:17.2-alpine)
+   - License: PostgreSQL License (permissive)
+   - Role: Authoritative relational store for Nakama & isolated quant_max schema
+   - Website: https://www.postgresql.org/about/licence/
+
+Runtime Dependencies (Zero External npm Packages — ADR-011)
+------------------------------------------------------------
+The services/game-hub service has ZERO external runtime npm dependencies
+and runs strictly on Node.js 24 built-in modules:
+  - node:http   (JSON REST server)                         Node.js — MIT
+  - node:crypto (Ed25519 verification, HMAC-SHA256, UUID)  Node.js — MIT
+  - node:sqlite (WAL persistent store)                     Node.js — MIT
+  - node:fs, node:path, node:url                           Node.js — MIT
+Node.js is Copyright Node.js contributors, licensed under the MIT License:
+https://github.com/nodejs/node/blob/main/LICENSE
+
+Consumed Spine Contracts (No Platform App Code Vendored)
+--------------------------------------------------------
+  - @quant/id-sdk      OIDC Authorization Code + PKCE (QuantID issuer)
+  - @quant/pay-sdk     QuantPay Core signed purchase receipts & payouts
+  - @quant/trust-sdk   UGC moderation risk scoring & abuse reporting
+  - @quant/events      NATS JetStream event envelopes (quant.max.*)
+
+License Posture
+---------------
+- 100% permissive OSS stack (MIT / Apache-2.0 / PostgreSQL License).
+- Zero AGPL / GPL / SSPL / RSAL / BSL / EUPL code is linked, vendored,
+  containerized, or shipped in this repository.
+- Zero code or assets from the archived `Minecraft-` stub are imported,
+  vendored, or linked.

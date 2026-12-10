@@ -1,0 +1,16 @@
+{
+  "name": "@quant-max/game-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Node 24 ESM QuantMax Game Hub — Sandboxed UGC Registry, Matchmaking & QuantChat Party Invites, Anti-Tamper Leaderboards, and Idempotent QuantPay Marketplace Entitlements (ADR-011, ADR-031)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test tests/game-hub.test.mjs"
+  }
+}

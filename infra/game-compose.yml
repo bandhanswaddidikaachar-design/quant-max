@@ -1,0 +1,73 @@
+# QuantMax — Stage 1 Permissive Multiplayer Sidecar Stack
+# =======================================================
+# License Compliance: 100% Permissive OSS only:
+#   - Nakama (heroiclabs/nakama, Apache-2.0) : Authoritative multiplayer & matchmaking server
+#   - PostgreSQL (postgres, PostgreSQL Lic.) : Authoritative relational database for Nakama & quant_max
+#
+# ZERO AGPL / GPL / SSPL / RSAL / BSL images.
+
+name: quant-max-sidecars
+
+services:
+  postgres:
+    image: postgres:17.2-alpine
+    container_name: quantmax-postgres
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      POSTGRES_USER: ${QUANTMAX_PG_USER:-quantmax}
+      POSTGRES_PASSWORD: ${QUANTMAX_PG_PASSWORD:-quantmax_dev_only}
+      POSTGRES_DB: quant_max_nakama
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - quantmax_pg_data:/var/lib/postgresql/data
+      - ../db/001_max_schema.sql:/docker-entrypoint-initdb.d/001_max_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${QUANTMAX_PG_USER:-quantmax} -d quant_max_nakama"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - quantmax-net
+
+  nakama:
+    image: heroiclabs/nakama:3.25.0
+    container_name: quantmax-nakama
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint:
+      - "/bin/sh"
+      - "-ecx"
+      - >
+        /nakama/nakama migrate up --database.address "${QUANTMAX_PG_USER:-quantmax}:${QUANTMAX_PG_PASSWORD:-quantmax_dev_only}@postgres:5432/quant_max_nakama?sslmode=disable" &&
+        exec /nakama/nakama
+        --name quantmax-nakama-1
+        --database.address "${QUANTMAX_PG_USER:-quantmax}:${QUANTMAX_PG_PASSWORD:-quantmax_dev_only}@postgres:5432/quant_max_nakama?sslmode=disable"
+        --logger.level INFO
+        --session.token_expiry_sec 7200
+        --metrics.prometheus_port 9100
+        --console.username "${QUANTMAX_NAKAMA_CONSOLE_USER:-quantmax_ops}"
+        --console.password "${QUANTMAX_NAKAMA_CONSOLE_PASSWORD:-dev_only_replace_via_openbao}"
+        --socket.server_key "${QUANTMAX_NAKAMA_SERVER_KEY:-dev_only_replace_via_openbao}"
+    ports:
+      - "127.0.0.1:7349:7349"
+      - "127.0.0.1:7350:7350"
+      - "127.0.0.1:7351:7351"
+    healthcheck:
+      test: ["CMD", "/nakama/nakama", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - quantmax-net
+
+networks:
+  quantmax-net:
+    driver: bridge
+
+volumes:
+  quantmax_pg_data:
