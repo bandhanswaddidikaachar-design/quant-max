@@ -19,7 +19,7 @@
     "max.quantrinity.in"
   ],
   "ports": {
-    "game-hub": 4330
+    "game-hub": 4332
   },
   "databases": [
     "quant_max"

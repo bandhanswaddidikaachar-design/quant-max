@@ -43,7 +43,7 @@ node --test services/game-hub/tests/game-hub.test.mjs
 
 ```bash
 node services/game-hub/src/index.mjs
-# Listening on http://127.0.0.1:4330
+# Listening on http://127.0.0.1:4332
 ```
 
 ### Start Pinned Nakama + PostgreSQL Sidecars
